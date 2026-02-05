@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Enter PIN</title>
+  <style>
+    body {
+      background: #0f0f0f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial;
+    }
+
+    .pin-box {
+      background: #1c1c1c;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      width: 300px;
+      box-shadow: 0 0 20px black;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border-radius: 6px;
+      border: none;
+      font-size: 18px;
+      text-align: center;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 12px;
+      width: 100%;
+      background: #ff0000;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="pin-box">
+    <h2>Enter PIN</h2>
+    <input type="password" id="pin" placeholder="Enter PIN" />
+    <button onclick="checkPin()">Enter</button>
+    <p class="error" id="error"></p>
+  </div>
+
+  <script>
+    const CORRECT_PIN = "1234"; // 🔴 change this
+
+    function checkPin() {
+      const input = document.getElementById("pin").value;
+
+      if (input === CORRECT_PIN) {
+        sessionStorage.setItem("access", "true");
+        window.location.href = "index.html";
+      } else {
+        document.getElementById("error").innerText = "Wrong PIN ❌";
+      }
+    }
+  </script>
+
+</body>
+</html>

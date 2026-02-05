@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Video Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="index.html" class="back">⬅ Back</a>
+
+  <video id="player" controls autoplay></video>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const video = params.get("video");
+
+    document.getElementById("player").src = "videos/" + video;
+  </script>
+
+</body>
+</html>

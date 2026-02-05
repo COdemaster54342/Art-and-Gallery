@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>My Video Website</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+
+    <script>
+  if (sessionStorage.getItem("access") !== "true") {
+    window.location.href = "pin.html";
+  }
+</script>
+
+
+  <h1>My Videos</h1>
+
+  <div class="video-card" onclick="openVideo('spider.mp4')">
+  <img src="thumbnails/spider.png" alt="Spider thumbnail">
+  <p>Spider Video</p>
+</div>
+
+
+    <div class="video-card" onclick="openVideo('video2.mp4')">
+      <img src="videos/thumbnail1.jpg" />
+      <p>My Second Video</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
